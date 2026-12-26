@@ -1,0 +1,21 @@
+{
+  "name": "example-cloudflare",
+  "private": true,
+  "type": "module",
+  "description": "A chat for credits on Cloudflare Workers, where whoever closes the page stops the server too.",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@priemskiyyy/purse": "workspace:*",
+    "@priemskiyyy/purse-hono": "workspace:*",
+    "@priemskiyyy/purse-postgres": "workspace:*",
+    "hono": "5.0.5",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "rolldown": "1.5.1",
+    "workerd": "1.20261217.1"
+  }
+}
