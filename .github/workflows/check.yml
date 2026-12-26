@@ -1,0 +1,146 @@
+name: check
+
+# All of it runs for a push to main, for a pull request, and before something is published.
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - "main"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+# A newer push replaces the run of an older one, and never one that somebody started or that a release waits for.
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+
+jobs:
+  check:
+    name: check (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22.18.0", "24", "26"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+
+      # The same command as on every machine, so that a green check here and there mean the same.
+      - name: All checks
+        run: pnpm check
+
+  # The oldest and the newest PostgreSQL that Purse supports. The job above runs on the one in between that the runner has.
+  postgres:
+    name: PostgreSQL ${{ matrix.postgres }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ["15", "19"]
+    env:
+      PURSE_POSTGRES_BIN: /usr/lib/postgresql/${{ matrix.postgres }}/bin
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+
+      - name: Set up PostgreSQL
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-${{ matrix.postgres }} pgbouncer
+          "$PURSE_POSTGRES_BIN/postgres" --version
+
+      - name: Build
+        run: pnpm build
+
+      - name: The laws with every client, and servers that are killed
+        run: pnpm test:unit
+
+      - name: The laws, behind PgBouncer
+        run: pnpm test:bouncer
+
+  bun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.5.0"
+
+      - name: Build
+        run: pnpm build
+
+      - name: The laws, with the client of Bun
+        run: pnpm test:bun
+
+  # Other versions of the clients that the READMEs name.
+  clients:
+    name: ${{ matrix.clients }} clients
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        clients: [oldest, next]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+
+      - name: The laws, and servers that are killed
+        run: pnpm test:${{ matrix.clients }}
+
+  # Whether the tests would see a mistake: each planted one has to fail.
+  bugs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+
+      - name: Build
+        run: pnpm build
+
+      - name: Plant bugs
+        run: pnpm test:bugs
