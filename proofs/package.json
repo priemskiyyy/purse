@@ -1,0 +1,21 @@
+{
+  "name": "purse-proofs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit",
+    "load": "node scripts/load.mjs"
+  },
+  "devDependencies": {
+    "@anomaly/tear": "0.4.0",
+    "@priemskiyyy/dock": "file:../vendor/priemskiyyy-dock.tgz",
+    "@priemskiyyy/purse": "workspace:*",
+    "@priemskiyyy/purse-postgres": "workspace:*",
+    "@priemskiyyy/relay": "file:../vendor/priemskiyyy-relay.tgz",
+    "@priemskiyyy/relay-postgres": "file:../vendor/priemskiyyy-relay-postgres.tgz",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1",
+    "postgres": "4.3.0",
+    "zod": "4.6.7"
+  }
+}
