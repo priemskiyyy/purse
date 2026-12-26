@@ -1,0 +1,43 @@
+{
+  "name": "purse-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' build",
+    "format": "prettier --write .",
+    "lint:prettier": "prettier --check .",
+    "lint:typescript": "tsc --noEmit && pnpm -r lint:typescript",
+    "lint:eslint": "eslint . --max-warnings 0",
+    "lint:words": "node scripts/verify-words.mjs",
+    "lint:bugs": "node scripts/verify-bugs.mjs",
+    "test:lint": "node scripts/verify-lint-rules.mjs",
+    "test:bugs": "node scripts/plant-bugs.mjs",
+    "test:contracts": "node scripts/verify-contracts.mjs",
+    "test:any": "node scripts/verify-no-any.mjs",
+    "test:unit": "vitest run packages proofs examples",
+    "test:bouncer": "node scripts/with-pgbouncer.mjs vitest run packages/postgres",
+    "test:oldest": "node scripts/verify-clients.mjs oldest",
+    "test:next": "node scripts/verify-clients.mjs next",
+    "test:bun": "node scripts/with-postgres.mjs pnpm --filter @priemskiyyy/purse-postgres test:bun",
+    "test:load": "node scripts/with-postgres.mjs pnpm --filter purse-proofs load",
+    "test:package": "node scripts/verify-packages.mjs",
+    "test:docs": "node scripts/verify-docs.mjs",
+    "playground": "node scripts/playground.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "publint": "0.3.25",
+    "tsdown": "0.23.11",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}
