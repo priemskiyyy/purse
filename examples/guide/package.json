@@ -1,0 +1,21 @@
+{
+  "name": "example-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@effect/sql-pg": "4.2.2",
+    "@priemskiyyy/purse": "workspace:*",
+    "@priemskiyyy/purse-effect": "workspace:*",
+    "@priemskiyyy/purse-postgres": "workspace:*",
+    "effect": "4.2.2",
+    "kysely": "0.29.10",
+    "pg": "8.23.1",
+    "ts-pattern": "5.9.2"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}
