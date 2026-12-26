@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Purse playground</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1b2430;
+        --soft: #667184;
+        --line: #d5dbe4;
+        --ground: #eef1f5;
+        --mint: #0c7a5b;
+        --amber: #d08a12;
+        --red: #b3372b;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--ground);
+      }
+      body {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 40px 24px 64px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px 48px;
+      }
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 28px 0 10px;
+      }
+      #servers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 14px;
+      }
+      #servers span {
+        padding: 2px 10px;
+        border-radius: 99px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+      #servers .gone {
+        color: var(--red);
+        border-color: var(--red);
+        text-decoration: line-through;
+      }
+      #servers .asked {
+        background: var(--mint);
+        border-color: var(--mint);
+        color: #fff;
+      }
+      /* What a click did stays in sight, also on a phone. */
+      #now {
+        position: sticky;
+        top: 0;
+        padding: 12px 0;
+        background: var(--ground);
+      }
+      .balance {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+      }
+      #left {
+        font-size: 72px;
+        font-weight: 700;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.03em;
+      }
+      #held {
+        color: #8a5a06;
+      }
+      #bar {
+        height: 12px;
+        border-radius: 6px;
+        background: var(--line);
+        display: flex;
+        overflow: hidden;
+        margin: 10px 0 14px;
+      }
+      #bar i {
+        background: var(--mint);
+        transition: width 0.2s;
+      }
+      #bar u {
+        background: var(--amber);
+        transition: width 0.2s;
+      }
+      button {
+        font: inherit;
+        font-size: 15px;
+        padding: 8px 13px;
+        margin: 0 6px 8px 0;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--ink);
+      }
+      button:focus-visible {
+        outline: 3px solid var(--mint);
+        outline-offset: 2px;
+      }
+      button.break {
+        color: var(--red);
+      }
+      #said {
+        padding: 14px 16px;
+        border-radius: 8px;
+        background: var(--ink);
+        color: #fff;
+        min-height: 24px;
+        overflow-wrap: anywhere;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      td {
+        padding: 6px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      td:last-child {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      td:first-child {
+        color: var(--soft);
+        width: 84px;
+      }
+      @media (max-width: 760px) {
+        body {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 20px 20px 48px;
+          gap: 8px;
+        }
+        #left {
+          font-size: 52px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Purse playground</h1>
+      <div id="servers"></div>
+    </header>
+    <main>
+      <div id="now">
+        <div class="balance">
+          <div id="left">0</div>
+          <div id="held"></div>
+        </div>
+        <div id="bar"><i></i><u></u></div>
+        <div id="said" role="status">Nothing happened yet.</div>
+      </div>
+
+      <h2>Spend</h2>
+      <button data-do="picture">Picture, 5</button>
+      <button data-do="story">Story, up to 20</button>
+      <button data-do="painting">Painting, up to 20</button>
+      <button data-do="chat">Chat, 1 a word</button>
+      <button data-do="export">Export, 3 a day</button>
+      <button data-do="drawing">Drawing, the team pays</button>
+
+      <h2>Be difficult</h2>
+      <button data-do="clicks">Click 40 times at once</button>
+      <button data-do="leave">Leave a chat in the middle</button>
+      <button data-do="broken">Picture, the model is down</button>
+      <button data-do="again">Send the last one again</button>
+      <button data-do="refund">Pay the last story back</button>
+
+      <h2>Pay</h2>
+      <button data-do="buy">Buy 100, told five times</button>
+      <button data-do="back">Pay that back</button>
+      <button data-do="team">Buy 100 for the team</button>
+      <button data-do="pro">Go pro, 500 a month</button>
+      <button data-do="forget">Delete my account</button>
+
+      <h2>Break it</h2>
+      <button class="break" data-do="kill">Kill a server</button>
+      <button class="break" data-do="crash">Crash PostgreSQL</button>
+      <button class="break" data-do="storm">
+        200 requests, and break both
+      </button>
+    </main>
+    <section>
+      <h2>The log</h2>
+      <table id="log"></table>
+    </section>
+    <script>
+      const user = new URLSearchParams(location.search).get("user") ?? "ada";
+      const ALL = ["postgres", "pg", "kysely", "drizzle"];
+      const last = { url: null, story: null, payment: null };
+      const find = (id) => document.getElementById(id);
+      const newId = () => crypto.randomUUID().slice(0, 8);
+
+      const say = (text) => {
+        find("said").textContent = text;
+      };
+
+      const ask = async (method, url, body) => {
+        const options = {
+          method,
+          headers: { "x-user": user, "content-type": "application/json" },
+        };
+
+        if (body !== undefined) {
+          options.body = JSON.stringify(body);
+        }
+
+        const answer = await fetch(url, options);
+        const server = answer.headers.get("x-server");
+
+        for (const pill of document.querySelectorAll("#servers span")) {
+          pill.classList.toggle("asked", pill.textContent === server);
+        }
+
+        return answer;
+      };
+
+      const post = (url, body) => {
+        last.url = url;
+
+        return ask("POST", url, body);
+      };
+
+      const tell = async (answer) =>
+        say(`${answer.status} ${await answer.text()}`);
+
+      const fill = (table, rows) => {
+        table.replaceChildren(
+          ...rows.map((cells) => {
+            const row = document.createElement("tr");
+
+            row.append(
+              ...cells.map((text) => {
+                const cell = document.createElement("td");
+
+                cell.textContent = text;
+
+                return cell;
+              }),
+            );
+
+            return row;
+          }),
+        );
+      };
+
+      const show = async () => {
+        const { servers } = await (await fetch("/play/servers")).json();
+
+        find("servers").replaceChildren(
+          ...ALL.map((name) => {
+            const pill = document.createElement("span");
+
+            pill.textContent = name;
+            pill.classList.toggle("gone", !servers.includes(name));
+
+            return pill;
+          }),
+        );
+
+        const [state, log] = await Promise.all([
+          ask("GET", "/me/purse"),
+          ask("GET", "/me/purse/credits/log"),
+        ]);
+
+        if (!state.ok || !log.ok) {
+          return;
+        }
+
+        const { credits } = await state.json();
+        const most = Math.max(50, credits.left + credits.held);
+        const [have, held] = find("bar").children;
+
+        find("left").textContent = credits.left;
+        find("held").textContent =
+          credits.held > 0 ? `${credits.held} set aside` : "";
+        have.style.width = `${(100 * credits.left) / most}%`;
+        held.style.width = `${(100 * credits.held) / most}%`;
+        fill(
+          find("log"),
+          (await log.json())
+            .slice(0, 14)
+            .map((line) => [line.kind, line.for, line.units]),
+        );
+      };
+
+      const count = (answers) =>
+        Object.entries(Object.groupBy(answers, ({ status }) => status))
+          .map(([status, list]) => `${list.length} times ${status}`)
+          .join(", ");
+
+      const buy = async (owner) => {
+        const payment = newId();
+        const told = [];
+
+        for (const kind of ["paid", "paid", "paid", "paid", "paid"]) {
+          const answer = await ask("POST", "/shop", { kind, payment, owner });
+
+          told.push((await answer.json()).status ?? answer.status);
+        }
+
+        say(`The shop heard: ${told.join(", ")}.`);
+
+        return payment;
+      };
+
+      const DO = {
+        picture: async () => tell(await post(`/pictures/${newId()}?takes=400`)),
+        story: async () => {
+          last.story = newId();
+          await tell(await post(`/stories/${last.story}`));
+        },
+        painting: async () => tell(await post(`/paintings/${newId()}`)),
+        chat: async () => {
+          const words = await (await post(`/chats/${newId()}`)).text();
+
+          say(`The whole chat: ${words.trim().split("\n").length} lines.`);
+        },
+        export: async () => tell(await post(`/exports/${newId()}`)),
+        drawing: async () =>
+          tell(await post(`/teams/studio/drawings/${newId()}`)),
+        clicks: async () => {
+          const url = `/pictures/${newId()}`;
+          const all = Array.from({ length: 40 }, () => post(url));
+
+          say(`40 clicks: ${count(await Promise.all(all))}.`);
+        },
+        leave: async () => {
+          const reader = (await post(`/chats/${newId()}`)).body.getReader();
+
+          await reader.read();
+          await reader.read();
+          await reader.cancel();
+          await new Promise((resolve) => setTimeout(resolve, 200));
+          say("Left after two words. Only what was made until then is paid.");
+        },
+        broken: async () => tell(await post(`/pictures/${newId()}?breaks`)),
+        again: async () => tell(await post(last.url ?? "/pictures/first")),
+        refund: async () =>
+          tell(await ask("POST", `/stories/${last.story}/refund`)),
+        buy: async () => {
+          last.payment = await buy({ type: "user", id: user });
+        },
+        back: async () =>
+          tell(
+            await ask("POST", "/shop", {
+              kind: "paid back",
+              payment: last.payment ?? "none",
+              owner: { type: "user", id: user },
+            }),
+          ),
+        team: () => buy({ type: "team", id: "studio" }),
+        pro: async () => tell(await ask("PUT", "/me/pro")),
+        forget: async () => tell(await ask("DELETE", "/me")),
+        kill: async () => {
+          const { killed } = await (await fetch("/play/kill")).json();
+
+          say(`Killed the server with ${killed}. It comes back by itself.`);
+        },
+        crash: async () => {
+          await fetch("/play/crash");
+          say("PostgreSQL crashed, and started again.");
+        },
+        storm: async () => {
+          const all = Array.from({ length: 200 }, () =>
+            post(`/pictures/${newId()}`),
+          );
+
+          await fetch("/play/kill");
+          await fetch("/play/crash");
+          say(`200 requests: ${count(await Promise.all(all))}.`);
+        },
+      };
+
+      for (const button of document.querySelectorAll("button")) {
+        button.addEventListener("click", async () => {
+          const running = DO[button.dataset.do]();
+
+          setTimeout(show, 150);
+          await running;
+          await show();
+        });
+      }
+
+      show();
+      setInterval(show, 1500);
+    </script>
+  </body>
+</html>
