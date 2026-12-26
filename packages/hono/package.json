@@ -1,0 +1,58 @@
+{
+  "name": "@priemskiyyy/purse-hono",
+  "version": "0.0.0",
+  "description": "Purse for Hono: a route that is paid for, and what the screen shows about the credits.",
+  "keywords": [
+    "hono",
+    "middleware",
+    "credits",
+    "usage",
+    "billing",
+    "cloudflare-workers",
+    "purse"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/priemskiyyy/purse",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/purse.git",
+    "directory": "packages/hono"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/purse/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/purse": "workspace:^",
+    "hono": ">=4.10.0 <6"
+  },
+  "devDependencies": {
+    "@priemskiyyy/purse": "workspace:*",
+    "hono": "5.0.5"
+  }
+}
