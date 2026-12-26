@@ -1,0 +1,9 @@
+src/contracts/config.contracts.ts
+  there is no purse
+    TS2345 Argument of type '{ close: () => void; }' is not assignable to parameter of type '{ purse: Purse<string, AllUnits<string>, unknown>; close?: () => unknown; }'.
+      Property 'purse' is missing in type '{ close: () => void; }' but required in type '{ purse: Purse<string, AllUnits<string>, unknown>; close?: () => unknown; }'.
+  the store alone is no purse
+    TS2739 Type 'Store<MemoryTransaction>' is missing the following properties from type 'Purse<string, AllUnits<string>, unknown>': #private, options, for, check
+  it has to be closed after the command, and not before
+    TS2322 Type 'Promise<void>' is not assignable to type '() => unknown'.
+      Type 'Promise<void>' provides no match for the signature '(): unknown'.

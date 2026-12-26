@@ -1,0 +1,20 @@
+src/contracts/hono.contracts.ts
+  work that is done is no refusal
+    TS2345 Argument of type 'Done<string>' is not assignable to parameter of type 'NoWork'.
+      Type '"done"' is not assignable to type '"already"'.
+  there is no such unit here either
+    TS2345 Argument of type '"films"' is not assignable to parameter of type '"credits" | "exports"'.
+  there is no such unit
+    TS2345 Argument of type '"films"' is not assignable to parameter of type '"credits" | "exports"'.
+  without a name, a request that is sent again is paid again
+    TS2345 Argument of type '{ cost: number; }' is not assignable to parameter of type 'Price<Env> & NoOther<Price<Env>, Price<Env>>'.
+      Property 'for' is missing in type '{ cost: number; }' but required in type 'Price<Env>'.
+  a kind has to stand before the colon
+    TS2322 Type '"film"' is not assignable to type '`${string}:${string}` | Promise<`${string}:${string}`>'.
+  a route has to know its price before it runs
+    TS2353 Object literal may only specify known properties, and 'most' does not exist in type 'Price<Env> & NoOther<Price<Env>, Price<Env>>'.
+  that is no option
+    TS2322 Type '"5m"' is not assignable to type '"5m" & Hint<"There is no option \"witin\" here">'.
+      Type 'string' is not assignable to type 'Hint<"There is no option \"witin\" here">'.
+  there are no companies here
+    TS2322 Type '"company"' is not assignable to type '"user" | "team"'.

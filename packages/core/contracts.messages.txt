@@ -1,0 +1,77 @@
+src/contracts/balance.contracts.ts
+  without a name, a shop that tells it again gives it twice
+    TS2345 Argument of type '{ until: null; }' is not assignable to parameter of type '{ for: `${string}:${string}`; until: Date | null; tx?: Transaction; }'.
+      Property 'for' is missing in type '{ until: null; }' but required in type '{ for: `${string}:${string}`; until: Date | null; tx?: Transaction; }'.
+  does it end, or not?
+    TS2345 Argument of type '{ for: "purchase:1"; }' is not assignable to parameter of type '{ for: `${string}:${string}`; until: Date | null; tx?: Transaction; }'.
+      Property 'until' is missing in type '{ for: "purchase:1"; }' but required in type '{ for: `${string}:${string}`; until: Date | null; tx?: Transaction; }'.
+  that is another client
+    TS2353 Object literal may only specify known properties, and 'undo' does not exist in type 'Transaction'.
+  a list has a beginning
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ last: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
+      Property 'last' is missing in type '{}' but required in type '{ last: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
+  there is no such owner
+    TS2322 Type '"org"' is not assignable to type '"user" | "team"'.
+  there is no such unit
+    TS2551 Property 'credit' does not exist on type '{ credits: Balance<Transaction>; exports: Balance<Transaction>; }'. Did you mean 'credits'?
+  nobody could have a balance
+    TS2322 Type '[]' is not assignable to type '[string, ...string[]]'.
+      Source has 0 element(s) but target requires 1.
+  an allowance has a period or an end
+    TS2322 Type 'number' is not assignable to type 'Allowance | ((owner: Owner<"user">) => Allowance | Promise<Allowance | null> | null)'.
+  a typo
+    TS2561 Object literal may only specify known properties, but 'alow' does not exist in type 'Unit<"user">'. Did you mean to write 'allow'?
+  a period, or an end of its own
+    TS2322 Type '{ units: number; every: "day"; until: Date; }' is not assignable to type 'Allowance | ((owner: Owner<"user">) => Allowance | Promise<Allowance | null> | null)'.
+      Type 'Date' is not assignable to type 'undefined'.
+  this store takes no transaction
+    TS2322 Type 'Transaction' is not assignable to type 'never'.
+src/contracts/testing.contracts.ts
+  there is no such owner
+    TS2322 Type '"org"' is not assignable to type '"user" | "team"'.
+  there is no such unit
+    TS2322 Type '"credit"' is not assignable to type '"credits"'.
+  it has to be said who pays
+    TS2345 Argument of type '{ purse: Purse<"user" | "team", { credits: { allow: ({ type }: Owner<"user" | "team">) => Al ... n>; unit: "credits"; }' is not assignable to parameter of type 'StressOptions<"user" | "team", "credits", Transaction>'.
+      Property 'owner' is missing in type '{ purse: Purse<"user" | "team", { credits: { allow: ({ type }: Owner<"use ... ; }; }, Transaction>; unit: "credits"; }' but required in type 'StressOptions<"user" | "team", "credits", Transaction>'.
+  there is no such owner
+    TS2345 Argument of type '"org"' is not assignable to parameter of type '"user" | "team" | undefined'.
+  there is no such unit
+    TS2551 Property 'credit' does not exist on type '{ credits: Balance<unknown>; }'. Did you mean 'credits'?
+  it does not say whether it can be part of a transaction
+    TS2322 Type 'Promise<{ store: Store<Transaction>; advance: () => Promise<undefined>; now: () => Promise<Date>; }>' is not assignable to type 'Promise<StoreHarness<Transaction>>'.
+      Property 'transaction' is missing in type '{ store: Store<Transaction>; advance: () => Promise<undefined>; now: () => Promise<Date>; }' but required in type 'StoreHarness<Transaction>'.
+src/contracts/work.contracts.ts
+  without a cap, nothing can be over it
+    TS2367 This comparison appears to be unintentional because the types '"already" | "short" | "running" | "done"' and '"over"' have no overlap.
+  a job that is tried again goes on, so nothing is running
+    TS2367 This comparison appears to be unintentional because the types '"already" | "held" | "short"' and '"running"' have no overlap.
+  the same, said outright
+    TS2367 This comparison appears to be unintentional because the types '"already" | "held" | "short"' and '"running"' have no overlap.
+  nobody says what it used
+    TS2769 No overload matches this call.
+      Type 'string' is not assignable to type '{ used: number; value: unknown; }'.
+  a price that is known before, or the most
+    TS2769 No overload matches this call.
+      Property 'most' is missing in type '{ for: "draft:1"; }' but required in type '{ most: number; }'.
+  not both of them
+    TS2769 No overload matches this call.
+      Type 'number' is not assignable to type 'Hint<"Work has a `cost` that is known before, or a `most` until it is known. Not both">'.
+  a name has a kind and an id
+    TS2769 No overload matches this call.
+      Type '"draft"' is not assignable to type '`${string}:${string}`'.
+  a typo, which a type parameter would take
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, and 'cost' does not exist in type 'Work & { most: number; } & NoOther<Work & { most: number; }, Work & { most: number; }>'.
+  a typo here too
+    TS2322 Type 'true' is not assignable to type 'true & Hint<"There is no option \"alone\" here">'.
+      Type 'boolean' is not assignable to type 'Hint<"There is no option \"alone\" here">'.
+  not a duration
+    TS2322 Type '"10 minutes"' is not assignable to type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  a cap begins again with each period, so it has to say which
+    TS2741 Property 'every' is missing in type '{ name: string; units: number; }' but required in type 'Cap'.
+  an answer word by word comes from a generator
+    TS2741 Property '[Symbol.asyncIterator]' is missing in type 'Promise<string>' but required in type 'AsyncIterable<unknown>'.
+  the work starts when it is held, and not before
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, and 'cost' does not exist in type 'Work & { most: number; } & NoOther<Work & { most: number; }, Work & { most: number; }>'.

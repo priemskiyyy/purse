@@ -1,0 +1,18 @@
+src/contracts/effect.contracts.ts
+  nobody can reach a cap that is not there
+    TS2769 No overload matches this call.
+      Argument of type '"CapReached"' is not assignable to parameter of type '"AlreadyDone" | "AlreadyRunning" | "No ... " | "AlreadyRunning" | "NotEnough" | "SignedOut", ...("AlreadyDone" | "AlreadyRunning" | "NotEnough" | "SignedOut")[]]'.
+  work with `most` has to say what it used
+    TS2769 No overload matches this call.
+      Type 'string' is not assignable to type '{ used: number; value: unknown; }'.
+  without a name, work that is tried again is paid again
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, and 'cost' does not exist in type 'Work & { most: number; } & NoOther<Work & { most: number; }, Work & { most: number; }>'.
+  a stream has to say the most it may cost
+    TS2353 Object literal may only specify known properties, and 'cost' does not exist in type 'Work & { most: number; } & NoOther<Work & { most: number; }, Work & { most: number; }>'.
+  that is no option
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, and 'cost' does not exist in type 'Work & { most: number; } & NoOther<Work & { most: number; }, Work & { most: number; }>'.
+  there are no companies here
+    TS2375 Type 'Effect<{ type: "company"; id: string; }, never, CurrentUser>' is not assignable to type 'Effect<Owner<"u ... rentUser>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type '"company"' is not assignable to type '"user" | "team"'.
