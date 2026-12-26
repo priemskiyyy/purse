@@ -1,0 +1,62 @@
+{
+  "name": "@priemskiyyy/purse-cli",
+  "version": "0.0.0",
+  "description": "The purse command: what somebody has, why it is gone, and whether the books are right.",
+  "keywords": [
+    "cli",
+    "credits",
+    "usage",
+    "billing",
+    "postgres",
+    "purse"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/priemskiyyy/purse",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/purse.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/purse/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "sideEffects": [
+    "./dist/purse.js"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "purse": "./dist/purse.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/purse": "workspace:^"
+  },
+  "devDependencies": {
+    "@priemskiyyy/purse": "workspace:*",
+    "@priemskiyyy/purse-postgres": "workspace:*",
+    "postgres": "4.3.0"
+  }
+}
