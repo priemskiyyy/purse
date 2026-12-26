@@ -1,0 +1,28 @@
+{
+  "name": "example-playground",
+  "private": true,
+  "type": "module",
+  "description": "Four servers, one database and a page, to try everything by hand or all at once.",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.2.0",
+    "@priemskiyyy/purse": "workspace:*",
+    "@priemskiyyy/purse-cli": "workspace:*",
+    "@priemskiyyy/purse-effect": "workspace:*",
+    "@priemskiyyy/purse-hono": "workspace:*",
+    "@priemskiyyy/purse-postgres": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "effect": "4.2.2",
+    "hono": "5.0.5",
+    "kysely": "0.29.10",
+    "pg": "8.23.1",
+    "postgres": "4.3.0",
+    "ts-pattern": "5.9.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}
