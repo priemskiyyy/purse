@@ -1,0 +1,24 @@
+{
+  "name": "example-studio",
+  "private": true,
+  "type": "module",
+  "description": "A small studio that writes drafts and renders films for credits, and sells more of them.",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@priemskiyyy/dock": "file:../../vendor/priemskiyyy-dock.tgz",
+    "@priemskiyyy/purse": "workspace:*",
+    "@priemskiyyy/purse-cli": "workspace:*",
+    "@priemskiyyy/purse-effect": "workspace:*",
+    "@priemskiyyy/purse-hono": "workspace:*",
+    "@priemskiyyy/purse-postgres": "workspace:*",
+    "@priemskiyyy/relay": "file:../../vendor/priemskiyyy-relay.tgz",
+    "@priemskiyyy/relay-postgres": "file:../../vendor/priemskiyyy-relay-postgres.tgz",
+    "effect": "4.2.2",
+    "hono": "5.0.5",
+    "postgres": "4.3.0",
+    "ts-pattern": "5.9.2",
+    "zod": "4.6.7"
+  }
+}
