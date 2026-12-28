@@ -2,8 +2,6 @@
 
 Credits for apps with costs, for TypeScript: given, held, charged and paid back, and never spent twice.
 
-**Not released yet.**
-
 <!-- examples/studio/src/writeDraft.ts -->
 
 ```ts

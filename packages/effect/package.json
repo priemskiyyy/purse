@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/purse-effect",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Purse for Effect: work that fails, dies or is interrupted costs nothing.",
   "keywords": [
     "effect",

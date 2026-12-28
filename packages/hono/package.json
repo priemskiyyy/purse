@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/purse-hono",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Purse for Hono: a route that is paid for, and what the screen shows about the credits.",
   "keywords": [
     "hono",

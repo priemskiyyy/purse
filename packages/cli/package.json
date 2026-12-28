@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/purse-cli",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The purse command: what somebody has, why it is gone, and whether the books are right.",
   "keywords": [
     "cli",

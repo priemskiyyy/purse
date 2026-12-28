@@ -4,8 +4,6 @@ The PostgreSQL store of [Purse](https://github.com/priemskiyyy/purse). The books
 
 No runtime dependencies, ESM only. PostgreSQL 15 or newer.
 
-**Not released yet.**
-
 ## The tables
 
 `schema` is their SQL. Run it once, as a migration of yours.

@@ -49,8 +49,6 @@ const paintPicture = createPaintPicture({
 
 The oldest Effect that is tested is 4.0.0.
 
-**Not released yet.**
-
 ## License
 
 MIT

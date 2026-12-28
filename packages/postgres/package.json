@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/purse-postgres",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The PostgreSQL store of Purse, for postgres.js, Bun, pg, PGlite, Drizzle and Kysely.",
   "keywords": [
     "postgres",

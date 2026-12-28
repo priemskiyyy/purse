@@ -73,8 +73,6 @@ Protect `routes` with your session, as everything else. `owner` has to take the 
 
 The oldest Hono that is tested is 4.10.0.
 
-**Not released yet.**
-
 ## License
 
 MIT

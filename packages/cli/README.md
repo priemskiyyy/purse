@@ -34,8 +34,6 @@ It ends with **0** when all is fine, with **1** when there is something to look 
 
 Typing the same command twice does no harm. What gives, takes and pays back needs a name, and a name counts once.
 
-**Not released yet.**
-
 ## License
 
 MIT

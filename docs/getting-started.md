@@ -1,6 +1,10 @@
 # Getting started
 
-Purse needs Node 22.18 or newer, and PostgreSQL 15 or newer. It is not on npm yet. [The store](../packages/postgres/README.md#your-client) works with six clients, and says what to do [when connections break](../packages/postgres/README.md#when-connections-break).
+Purse needs Node 22.18 or newer, and PostgreSQL 15 or newer. [The store](../packages/postgres/README.md#your-client) works with six clients, and says what to do [when connections break](../packages/postgres/README.md#when-connections-break).
+
+```sh
+npm install @priemskiyyy/purse @priemskiyyy/purse-postgres
+```
 
 ## The tables
 

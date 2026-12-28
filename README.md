@@ -2,8 +2,6 @@
 
 Credits for apps with costs, for TypeScript: given, held, charged and paid back, and never spent twice. The books are in your own PostgreSQL.
 
-**Not released yet.** Nothing is on npm.
-
 <!-- examples/studio/src/units.ts -->
 
 ```ts
