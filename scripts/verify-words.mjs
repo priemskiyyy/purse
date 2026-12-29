@@ -3,8 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { workspace } from "./packages.mjs";
 
-// Written by pnpm, and nobody chooses the words in it. The packed siblings are no text.
-const GIVEN = /^(?:pnpm-lock\.yaml$|vendor\/.*\.tgz$)/;
+// Written by pnpm, and nobody chooses the words in it.
+const GIVEN = "pnpm-lock.yaml";
 
 const FORBIDDEN = [
   { name: "an em dash", pattern: /\u2014|&(?:mdash|#8212);/ },
@@ -27,7 +27,7 @@ const files = execFileSync(
   .filter(
     (file) =>
       file !== "" &&
-      !GIVEN.test(file) &&
+      file !== GIVEN &&
       // Deleted, and not committed yet.
       existsSync(path.join(workspace, file)),
   );

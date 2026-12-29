@@ -7,14 +7,14 @@
     "lint:typescript": "tsc --noEmit"
   },
   "dependencies": {
-    "@priemskiyyy/dock": "file:../../vendor/priemskiyyy-dock.tgz",
+    "@priemskiyyy/dock": "0.1.0",
     "@priemskiyyy/purse": "workspace:*",
     "@priemskiyyy/purse-cli": "workspace:*",
     "@priemskiyyy/purse-effect": "workspace:*",
     "@priemskiyyy/purse-hono": "workspace:*",
     "@priemskiyyy/purse-postgres": "workspace:*",
-    "@priemskiyyy/relay": "file:../../vendor/priemskiyyy-relay.tgz",
-    "@priemskiyyy/relay-postgres": "file:../../vendor/priemskiyyy-relay-postgres.tgz",
+    "@priemskiyyy/relay": "0.1.0",
+    "@priemskiyyy/relay-postgres": "0.1.0",
     "effect": "4.2.2",
     "hono": "5.0.5",
     "postgres": "4.3.0",
