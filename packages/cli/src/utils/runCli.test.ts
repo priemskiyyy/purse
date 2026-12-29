@@ -98,8 +98,8 @@ describe("the command", () => {
       '"0d" is over already, or no time at all.',
     ],
     [
-      "give user:ada credits 5 --for gift:1 --until 99999999999d",
-      '"99999999999d" is over already, or no time at all.',
+      "give user:ada credits 5 --for gift:1 --until 100000000d",
+      '"100000000d" is over already, or no time at all.',
     ],
     ["take user:ada credits", "say what it is for, such as --for support:42."],
     ["tidy old", '"old" is no age. Write 90d.'],
@@ -206,6 +206,14 @@ describe("the command", () => {
 });
 
 describe("give, take and refund", () => {
+  it("takes every duration that Purse does", async () => {
+    const { type } = openShop();
+
+    expect(
+      await type("give user:ada credits 5 --for gift:1 --until 1.5h"),
+    ).toEqual(["given, until 2027-01-10 13:30 UTC: 25 left.", "ends with 0"]);
+  });
+
   it("gives once, says until when, and takes what is still there", async () => {
     const { type, customer } = openShop();
 

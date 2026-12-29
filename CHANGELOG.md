@@ -9,6 +9,10 @@
 - **Breaking:** a refusal says the same `status` as `spend` in your own code, where it had a `code` of its own. `NOT_ENOUGH` is `short`, `CAP_REACHED` is `over`, `ALREADY_RUNNING` is `running` and `ALREADY_DONE` is `already`. The rest of the body and the 402 and 409 stay. To change over, write `refusal.status === "short"` for `refusal.code === "NOT_ENOUGH"`. A screen that is open during the deploy still looks for `code`, so let it take a 402 or 409 that it does not know for a no.
 - **Breaking:** moments are milliseconds and no longer ISO texts: `until` of a refusal, `until` in `GET /`, and `at` in `GET /credits/log`. `new Date(at)` works with both. `day` in `GET /credits/used` stays a day such as `"2027-01-10"`.
 
+## @priemskiyyy/purse-cli - Unreleased
+
+- `--until` takes every duration that Purse does, such as `1.5h` or `90s`, and not only whole minutes, hours and days.
+
 ## @priemskiyyy/purse 0.1.0 - 2026-12-28
 
 - `Purse`: `spend` holds units, runs the work and charges what it used. `stream` does the same for an answer piece by piece, and `hold` with `charge` and `release` for work that ends in another process. A name such as `draft:42` makes each of them happen once.
