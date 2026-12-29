@@ -1,4 +1,5 @@
 import { toTime } from "src/utils/internal/toTime";
+import { PurseError } from "src/utils/PurseError";
 import { describe, expect, it } from "vitest";
 
 const LAST = new Date("9999-12-31T23:59:59.999Z");
@@ -45,21 +46,12 @@ describe("toTime", () => {
     expect(() => toTime(HOUR, "`until`")).toThrow("`3600000 * 1_000`");
   });
 
-  it("takes no number below that one, whatever it is", () => {
-    const taken = [];
-
+  it("refuses every number below that one", () => {
     for (let size = 0.001; size < 1e18; size *= 1.01) {
-      for (const moment of [size, -size]) {
-        try {
-          taken.push(toTime(moment, "`until`"));
-        } catch {
-          // Refused, as it should be.
-        }
+      for (const moment of [size, -size].filter((each) => each < FIRST)) {
+        expect(() => toTime(moment, "`until`")).toThrow(PurseError);
       }
     }
-
-    expect(taken.length).toBeGreaterThan(0);
-    expect(Math.min(...taken)).toBeGreaterThanOrEqual(FIRST);
   });
 
   it.each([
