@@ -48,7 +48,7 @@ ESLint enforces what it can. The rest:
 - **A new rule** goes into `src/rules`, and into the model in its own way. Do not copy it over. The proof is only worth something while the two are different.
 - **Errors**: misuse throws a `PurseError` with a `code`. Too few credits are an answer.
 - **Unions** are closed with `assertUnreachable`, or with a table that `satisfies` a type with every variant.
-- **Times** are milliseconds inside, and texts like `"10m"` where somebody writes them. A moment comes in as a `Date` or as milliseconds, and `toTime` refuses what looks like seconds. The clock is always the one of the store.
+- **Times** are milliseconds inside, and texts like `"10m"` where somebody writes them. A moment comes in as a `Date` or as milliseconds, and `toTime` refuses numbers that are seconds or a duration. The clock is always the one of the store.
 - **Comments** say why. Public exports have a JSDoc with an example.
 - **Prose**: short sentences, no em dashes, no emojis, no generated-by footers or attribution trailers, also in commit messages.
 

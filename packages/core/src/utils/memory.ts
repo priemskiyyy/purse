@@ -33,7 +33,7 @@ const forgetOld = (account: Account, before: number): Account => {
 };
 
 /**
- * For tests and first tries. Everything is gone when the process ends. `now` is a clock of your own.
+ * For tests and first tries. Everything is gone when the process ends. `now` is a clock of your own, in milliseconds.
  *
  * @example
  * ```ts

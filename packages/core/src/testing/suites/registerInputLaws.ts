@@ -144,6 +144,24 @@ export const registerInputLaws = <Tx>(law: RegisterLaw<Tx>) => {
   );
 
   law(
+    "an end below 1_000_000_000_000 is refused, because it is a duration or seconds",
+    async ({ credits }) => {
+      for (const until of [0, -1, 3_600_000, 31_536_000_000, 1_799_582_400]) {
+        await assertThrows(
+          () => credits.give(1, { for: "gift:1", until }),
+          "For a duration write",
+        );
+      }
+
+      const log = await credits.log();
+
+      assertSame(log.length, 1);
+      assertSame(await credits.left(), 10);
+    },
+    { units: 10 },
+  );
+
+  law(
     "more units than JavaScript can count are refused, and nothing is given",
     async ({ credits, purse }) => {
       await assertThrows(
