@@ -1,4 +1,4 @@
-import type { Cap } from "@priemskiyyy/purse";
+import type { Cap, Short } from "@priemskiyyy/purse";
 import { monthly } from "@priemskiyyy/purse";
 import { attack, createTestPurse } from "@priemskiyyy/purse/testing";
 import { Hono } from "hono";
@@ -241,6 +241,30 @@ describe("spend", () => {
       { status: "short", unit: "credits", left: 2, missing: 2 },
     ]);
   });
+
+  it.each(["held", "done", "constructor", undefined])(
+    "breaks when it is told to refuse with the status %s, and never says 200",
+    async (status) => {
+      const { app, refuse } = start();
+
+      app.onError((error, context) => context.text(error.message, 500));
+      app.post("/images", (context) => {
+        const answer: Short = { status: "short", left: 1, missing: 1 };
+
+        // As JavaScript calls it, where no compiler looks.
+        Reflect.set(answer, "status", status);
+
+        return refuse(context, "credits", answer);
+      });
+
+      const response = await app.request("/images", { method: "POST" });
+
+      expect([response.status, await response.text()]).toEqual([
+        500,
+        `Purse: "${status}" is no refusal.`,
+      ]);
+    },
+  );
 
   const broken: [400 | 404 | 500, string][] = [
     [400, "a wrong request"],

@@ -67,7 +67,7 @@ return context.json({ id }, 202);
 | `GET /credits/log`  | a list of what happened, the newest first. Read on with `?before=<id>`                                  |
 | `GET /credits/used` | a list of what was used by day and by kind, for a chart. `?last=7d` for other than the last thirty days |
 
-All of them are about whoever asks. Every moment is written in milliseconds, here and in `until` of a refusal, so `new Date(until)` is the `Date` that your own code would get. A unit that does not exist is a 404, a question that means nothing is a 400, and both say `RouteError`. That one has a `code` and no `status`, as a `PurseError`: whoever built the screen made a mistake, and nobody was refused.
+All of them are about whoever asks. Every moment is written in milliseconds, here and in `until` of a refusal, so `new Date(until)` is the `Date` that your own code would get. `before` takes the `id` of a line and not its `at`, which is a number as well. A unit that does not exist is a 404, a question that means nothing is a 400, and both say `RouteError`. That one has a `code` and no `status`, as a `PurseError`: whoever built the screen made a mistake, and nobody was refused.
 
 Protect `routes` with your session, as everything else. `owner` has to take the user from there, and never from what was sent.
 

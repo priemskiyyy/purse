@@ -727,8 +727,14 @@ export const BUGS = [
   {
     name: "a refusal has the status of another one",
     file: "packages/hono/src/utils/internal/refuse.ts",
-    find: "context.json(refusal, STATUS[refusal.status])",
-    plant: "context.json(refusal, STATUS.short)",
+    find: "return 409;",
+    plant: "return 402;",
+  },
+  {
+    name: "a refusal that nobody knows is a 200",
+    file: "packages/hono/src/utils/internal/refuse.ts",
+    find: 'throw new Error(`Purse: "${String(unknown)}" is no refusal.`);',
+    plant: "return 200;",
   },
   {
     name: "a moment goes over the wire as a text",
