@@ -3,13 +3,14 @@ import type { NoWork } from "src/types/internal/NoWork";
 import type { RefusalFor } from "src/types/internal/RefusalFor";
 import type { RefusalStatus } from "src/types/internal/RefusalStatus";
 import type { Refused } from "src/types/internal/Refused";
-import { createRefusal } from "src/utils/internal/createRefusal";
+import type { Refusal } from "src/types/Refusal";
+import { write } from "src/utils/internal/write";
 
 const STATUS: RefusalStatus = {
-  NOT_ENOUGH: 402,
-  CAP_REACHED: 402,
-  ALREADY_RUNNING: 409,
-  ALREADY_DONE: 409,
+  short: 402,
+  over: 402,
+  running: 409,
+  already: 409,
 };
 
 /** Says no, with the status that belongs to it. */
@@ -20,7 +21,7 @@ export function refuse<Answer extends NoWork>(
 ): Refused<RefusalFor<Answer>>;
 
 export function refuse(context: Context, unit: string, answer: NoWork) {
-  const refusal = createRefusal(unit, answer);
+  const refusal: Refusal = write({ ...answer, unit });
 
-  return context.json(refusal, STATUS[refusal.code]);
+  return context.json(refusal, STATUS[refusal.status]);
 }

@@ -112,19 +112,19 @@ describe("spend", () => {
     expect(second).toEqual([
       409,
       {
-        code: "ALREADY_RUNNING",
+        status: "running",
         unit: "credits",
-        until: "2027-01-10T12:10:00.000Z",
+        until: Date.UTC(2027, 0, 10, 12, 10),
       },
     ]);
     expect(await post("/exports/1")).toEqual([
       409,
-      { code: "ALREADY_DONE", unit: "credits", used: 2 },
+      { status: "already", unit: "credits", used: 2 },
     ]);
     expect(await post("/exports/2")).toEqual([200, { made: true }]);
     expect(await post("/exports/3")).toEqual([
       402,
-      { code: "NOT_ENOUGH", unit: "credits", left: 1, missing: 1 },
+      { status: "short", unit: "credits", left: 1, missing: 1 },
     ]);
     expect(countRuns()).toBe(2);
     expect(await ada.state()).toMatchObject({ left: 1, held: 0 });
@@ -137,7 +137,7 @@ describe("spend", () => {
     expect(await ada.left()).toBe(2);
     expect(await post("/films/2", "ab")).toEqual([
       402,
-      { code: "CAP_REACHED", unit: "credits", left: 1 },
+      { status: "over", unit: "credits", left: 1 },
     ]);
   });
 
@@ -206,9 +206,9 @@ describe("spend", () => {
     expect(await post("/songs")).toEqual([
       409,
       {
-        code: "ALREADY_RUNNING",
+        status: "running",
         unit: "credits",
-        until: "2027-01-10T12:30:00.000Z",
+        until: Date.UTC(2027, 0, 10, 12, 30),
       },
     ]);
     isOver.resolve(null);
@@ -234,11 +234,11 @@ describe("spend", () => {
     expect(await post("/images/1")).toEqual([200, { url: "a cat" }]);
     expect(await post("/images/1")).toEqual([
       409,
-      { code: "ALREADY_DONE", unit: "credits", used: 3 },
+      { status: "already", unit: "credits", used: 3 },
     ]);
     expect(await post("/images/2")).toEqual([
       402,
-      { code: "NOT_ENOUGH", unit: "credits", left: 2, missing: 2 },
+      { status: "short", unit: "credits", left: 2, missing: 2 },
     ]);
   });
 
@@ -488,6 +488,29 @@ describe("routes", () => {
     });
   });
 
+  it("writes every moment in milliseconds", async () => {
+    const { ada, ask } = start();
+
+    await ada.give(7, {
+      for: "gift:1",
+      until: new Date("2027-01-20T00:00:00Z"),
+    });
+    await ada.hold({ for: "film:1", most: 2, within: "1h" });
+
+    expect(await ask("/purse")).toMatchObject([
+      200,
+      {
+        credits: {
+          grants: [
+            { for: "gift:1", until: Date.UTC(2027, 0, 20) },
+            { until: Date.UTC(2027, 1, 1) },
+          ],
+          holds: [{ for: "film:1", until: Date.UTC(2027, 0, 10, 13) }],
+        },
+      },
+    ]);
+  });
+
   it("tells what happened page by page, and only one's own", async () => {
     const { ask, post } = start();
 
@@ -564,9 +587,9 @@ describe("the client of Hono", () => {
       throw new Error("Three of them cost more than there is.");
     }
 
-    const { code, missing } = await refused.json();
+    const { status, missing } = await refused.json();
 
-    expect([code, missing]).toEqual(["NOT_ENOUGH", 1]);
+    expect([status, missing]).toEqual(["short", 1]);
 
     const { credits } = await (await client.purse.$get()).json();
 
@@ -581,9 +604,9 @@ describe("the client of Hono", () => {
       throw new Error("There is such a unit.");
     }
 
-    expect((await log.json()).map(({ kind }) => kind)).toEqual([
-      "hold",
-      "give",
+    expect((await log.json()).map(({ kind, at }) => [kind, at])).toEqual([
+      ["hold", Date.UTC(2027, 0, 10, 12)],
+      ["give", Date.UTC(2027, 0, 10, 12)],
     ]);
   });
 });

@@ -5,6 +5,7 @@ import type { Context, Env } from "hono";
 import type { LoosePurse } from "src/types/internal/LoosePurse";
 import type { RouteError } from "src/types/RouteError";
 import { showAll } from "src/utils/internal/showAll";
+import { write } from "src/utils/internal/write";
 
 /** An old answer would show credits that are gone. */
 const FRESH = { "cache-control": "no-store" };
@@ -38,7 +39,7 @@ export const createRoutes = <Unit extends string, TEnv extends Env>({
     }
 
     try {
-      return context.json(await ask(balance), 200, FRESH);
+      return context.json(write(await ask(balance)), 200, FRESH);
     } catch (error) {
       if (error instanceof PurseError && error.code === "INVALID_INPUT") {
         const { message } = error;
@@ -55,7 +56,7 @@ export const createRoutes = <Unit extends string, TEnv extends Env>({
     .get("/", async (context) => {
       const all = await showAll(purse.for(await owner(context)));
 
-      return context.json(all, 200, FRESH);
+      return context.json(write(all), 200, FRESH);
     })
     .get("/:unit/log", (context) => {
       const { before } = context.req.query();

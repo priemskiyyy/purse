@@ -38,7 +38,7 @@ test("each request has a connection of its own", async () => {
   const again = await ask("ada", "POST", "/exports/1");
 
   expect(await export1.json()).toEqual({ url: "/files/1.pdf" });
-  expect(await again.json()).toMatchObject({ code: "ALREADY_DONE", used: 1 });
+  expect(await again.json()).toMatchObject({ status: "already", used: 1 });
 });
 
 test("whoever reads to the end pays for every word", async () => {
