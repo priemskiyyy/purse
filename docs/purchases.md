@@ -50,7 +50,7 @@ The name stays closed. Work that is done once more after a refund needs a new on
 
 Name the purchase after the **payment**, and not after the event. A shop may tell one payment in two events.
 
-This is the work of a webhook with [Dock](https://github.com/priemskiyyy/relay/tree/main/packages/dock), which checks the signature and stores what came before it answers. `finish` is the transaction that ends the job:
+This is the work of a webhook with [Dock](https://github.com/priemskiyyy/dock), which checks the signature and stores what came before it answers. `finish` is the transaction that ends the job:
 
 <!-- examples/studio/src/webhooks.work.ts -->
 
