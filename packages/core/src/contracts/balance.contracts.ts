@@ -18,6 +18,7 @@ export const verifyBalance = async (
   const { credits, exports } = purse.for({ type: "team", id: "acme" });
 
   await credits.give(100, { for: "purchase:1", until: null, tx });
+  await credits.give(100, { for: "purchase:2", until: Date.now(), tx });
   await credits.take({ for: "purchase:1", tx });
   await exports.charge({ for: "run:1", used: 2, tx });
 
@@ -41,6 +42,9 @@ export const verifyBalance = async (
 
   // @ts-expect-error does it end, or not?
   await credits.give(100, { for: "purchase:1" });
+
+  // @ts-expect-error a text may be in any time zone
+  await credits.give(100, { for: "purchase:1", until: "2027-06-01" });
 
   // @ts-expect-error that is another client
   await credits.give(1, { for: "gift:1", until: null, tx: { undo: [] } });
@@ -71,7 +75,14 @@ export const verifyBalance = async (
     store,
   });
 
+  const since = Date.now();
   const until = new Date();
+
+  const moved = new Purse({
+    owners: ["user"],
+    units: { credits: { allow: monthly(20, { since }) } },
+    store,
+  });
 
   const mixed = new Purse({
     owners: ["user"],
@@ -90,5 +101,5 @@ export const verifyBalance = async (
   // @ts-expect-error this store takes no transaction
   await counted.take({ for: "gift:1", tx });
 
-  return [empty, odd, wrong, mixed];
+  return [empty, odd, wrong, moved, mixed];
 };

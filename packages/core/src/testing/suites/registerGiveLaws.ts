@@ -37,6 +37,23 @@ export const registerGiveLaws = <Tx>(law: RegisterLaw<Tx>) => {
   );
 
   law(
+    "an end is the same as a date and as its milliseconds",
+    async ({ credits, after }) => {
+      const end = await after("1d");
+
+      await credits.give(1, { for: "gift:date", until: end });
+      await credits.give(1, { for: "gift:number", until: end.getTime() + 0.5 });
+
+      const { grants } = await credits.state();
+
+      assertSame(
+        grants.map(({ until }) => until),
+        [end, end],
+      );
+    },
+  );
+
+  law(
     "two owners, and two units, know nothing of each other",
     async ({ purse, id, credits, other }) => {
       const team = purse.for({ type: "team", id });

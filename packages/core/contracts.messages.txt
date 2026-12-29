@@ -1,10 +1,12 @@
 src/contracts/balance.contracts.ts
   without a name, a shop that tells it again gives it twice
-    TS2345 Argument of type '{ until: null; }' is not assignable to parameter of type '{ for: `${string}:${string}`; until: Date | null; tx?: Transaction; }'.
-      Property 'for' is missing in type '{ until: null; }' but required in type '{ for: `${string}:${string}`; until: Date | null; tx?: Transaction; }'.
+    TS2345 Argument of type '{ until: null; }' is not assignable to parameter of type '{ for: `${string}:${string}`; until: number | Date | null; tx?: Transaction; }'.
+      Property 'for' is missing in type '{ until: null; }' but required in type '{ for: `${string}:${string}`; until: number | Date | null; tx?: Transaction; }'.
   does it end, or not?
-    TS2345 Argument of type '{ for: "purchase:1"; }' is not assignable to parameter of type '{ for: `${string}:${string}`; until: Date | null; tx?: Transaction; }'.
-      Property 'until' is missing in type '{ for: "purchase:1"; }' but required in type '{ for: `${string}:${string}`; until: Date | null; tx?: Transaction; }'.
+    TS2345 Argument of type '{ for: "purchase:1"; }' is not assignable to parameter of type '{ for: `${string}:${string}`; until: number | Date | null; tx?: Transaction; }'.
+      Property 'until' is missing in type '{ for: "purchase:1"; }' but required in type '{ for: `${string}:${string}`; until: number | Date | null; tx?: Transaction; }'.
+  a text may be in any time zone
+    TS2322 Type 'string' is not assignable to type 'number | Date | null'.
   that is another client
     TS2353 Object literal may only specify known properties, and 'undo' does not exist in type 'Transaction'.
   a list has a beginning

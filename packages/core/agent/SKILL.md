@@ -87,6 +87,7 @@ await finish((tx) =>
 ```
 
 - The name has the id of the **payment**, and not of the event.
+- `until` is a `Date`, milliseconds, or `null` for never. Stripe gives seconds, so multiply them by 1000.
 - `give` only behind a webhook whose signature was checked.
 - `take({ for: "purchase:…" })` when the money went back. `"unknown"` means that the purchase was not told yet: fail, so that it is tried again.
 - `refund({ for: "draft:…" })` when paid work was no good.

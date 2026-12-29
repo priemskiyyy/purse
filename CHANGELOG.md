@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/purse - Unreleased
+
+- `until` of `give`, and `until` and `since` of a plan, take milliseconds as well as a `Date`, such as `until: Date.now() + 3_600_000`. A number of ten digits is refused with `INVALID_INPUT`, because it is seconds, as Stripe gives them, and a purchase would be over at once. Multiply it by 1000. Every other old date is taken, and a `Date` always was.
+
 ## @priemskiyyy/purse-hono - Unreleased
 
 - **Breaking:** a refusal says the same `status` as `spend` in your own code, where it had a `code` of its own. `NOT_ENOUGH` is `short`, `CAP_REACHED` is `over`, `ALREADY_RUNNING` is `running` and `ALREADY_DONE` is `already`. The rest of the body and the 402 and 409 stay. To change over, write `refusal.status === "short"` for `refusal.code === "NOT_ENOUGH"`. A screen that is open during the deploy still looks for `code`, so let it take a 402 or 409 that it does not know for a no.

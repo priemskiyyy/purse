@@ -26,7 +26,7 @@ import { restoreAnswers } from "src/utils/internal/restoreAnswers";
 import { toMilliseconds } from "src/utils/internal/toMilliseconds";
 import { toTime } from "src/utils/internal/toTime";
 
-const toEnd = (until: Date | null) => {
+const toEnd = (until: Date | number | null) => {
   if (until === null) {
     return null;
   }

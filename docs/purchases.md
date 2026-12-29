@@ -6,7 +6,7 @@
 | `take({ for })`               | the purchase was paid back. `for` is the name that it was given for |
 | `refund({ for })`             | the work was paid, and was no good. `for` is the name of the work   |
 
-Each of them counts once under its name, and takes a `tx`.
+Each of them counts once under its name, and takes a `tx`. `until` is a `Date` or milliseconds, and [never seconds](plans.md).
 
 <!-- examples/guide/src/books.test.ts -->
 

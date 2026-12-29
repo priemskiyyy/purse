@@ -11,7 +11,7 @@ import type { Units } from "src/types/Units";
  */
 export const monthly = (
   units: Units,
-  { since }: { since?: Date } = {},
+  { since }: { since?: Date | number } = {},
 ): Allowance => {
   if (since === undefined) {
     return { units, every: "month" };
