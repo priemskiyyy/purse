@@ -324,8 +324,8 @@ importers:
   examples/studio:
     dependencies:
       '@priemskiyyy/dock':
-        specifier: file:../../vendor/priemskiyyy-dock.tgz
-        version: file:vendor/priemskiyyy-dock.tgz(@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz)
+        specifier: 0.1.0
+        version: 0.1.0(@priemskiyyy/relay@0.1.0)
       '@priemskiyyy/purse':
         specifier: workspace:*
         version: link:../../packages/core
@@ -342,11 +342,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/postgres
       '@priemskiyyy/relay':
-        specifier: file:../../vendor/priemskiyyy-relay.tgz
-        version: file:vendor/priemskiyyy-relay.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@priemskiyyy/relay-postgres':
-        specifier: file:../../vendor/priemskiyyy-relay-postgres.tgz
-        version: file:vendor/priemskiyyy-relay-postgres.tgz(@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@types/pg@8.23.1)(bun-types@1.5.0)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)
+        specifier: 0.1.0
+        version: 0.1.0(@priemskiyyy/relay@0.1.0)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@types/pg@8.23.1)(bun-types@1.5.0)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)
       effect:
         specifier: 4.2.2
         version: 4.2.2
@@ -431,8 +431,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0(effect@4.2.2)(typescript@6.0.3)(vitest@5.1.2(@types/node@22.20.8)(vite@8.4.5(@types/node@22.20.8)))
       '@priemskiyyy/dock':
-        specifier: file:../vendor/priemskiyyy-dock.tgz
-        version: file:vendor/priemskiyyy-dock.tgz(@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz)
+        specifier: 0.1.0
+        version: 0.1.0(@priemskiyyy/relay@0.1.0)
       '@priemskiyyy/purse':
         specifier: workspace:*
         version: link:../packages/core
@@ -440,11 +440,11 @@ importers:
         specifier: workspace:*
         version: link:../packages/postgres
       '@priemskiyyy/relay':
-        specifier: file:../vendor/priemskiyyy-relay.tgz
-        version: file:vendor/priemskiyyy-relay.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@priemskiyyy/relay-postgres':
-        specifier: file:../vendor/priemskiyyy-relay-postgres.tgz
-        version: file:vendor/priemskiyyy-relay-postgres.tgz(@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@types/pg@8.23.1)(bun-types@1.5.0)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)
+        specifier: 0.1.0
+        version: 0.1.0(@priemskiyyy/relay@0.1.0)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@types/pg@8.23.1)(bun-types@1.5.0)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)
       '@types/pg':
         specifier: 8.23.1
         version: 8.23.1
@@ -660,22 +660,20 @@ packages:
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
 
-  '@priemskiyyy/dock@file:vendor/priemskiyyy-dock.tgz':
-    resolution: {integrity: sha512-f6Mjfi47ai4TVla19NPRyn2OXVDGaoLcEv71vbtpRavvCfUZBMrA437OPyaGtMt2Fm9AON1TJ84BnlGQuULOQg==, tarball: file:vendor/priemskiyyy-dock.tgz}
-    version: 0.0.0
+  '@priemskiyyy/dock@0.1.0':
+    resolution: {integrity: sha512-Il9HWD2QJb9hvi9B6KTPoTHLMGstfS+nv1SKWcKU6H/LwI4McUT43q+t8wxTKi3qrOm/SxSGH41AF4hKLsqRGg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
-      '@priemskiyyy/relay': ^0.0.0
+      '@priemskiyyy/relay': ^0.1.0
 
   '@priemskiyyy/noon@0.1.0':
     resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
 
-  '@priemskiyyy/relay-postgres@file:vendor/priemskiyyy-relay-postgres.tgz':
-    resolution: {integrity: sha512-gLWTyZINWw6lbMqZ7i2iGd66lA7M+zlBx3O2CcDzeUjMT6L0D0vlWjxS0n6j2YgB3CKxv+HVGzO16PFyOGRHbg==, tarball: file:vendor/priemskiyyy-relay-postgres.tgz}
-    version: 0.0.0
+  '@priemskiyyy/relay-postgres@0.1.0':
+    resolution: {integrity: sha512-v3CNja8MW3ESLy3Ko8kh3FspKjGjKdrzvXfyROWxHAELWjXWdzi8TGC9F8Djzyyi7M2K8JOlACVKp55AeiYTkQ==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
-      '@priemskiyyy/relay': ^0.0.0
+      '@priemskiyyy/relay': ^0.1.0
       '@prisma/client': '>=6.19.3 <8'
       drizzle-orm: '>=0.44.0 <1'
       kysely: '>=0.28.11 <1'
@@ -687,9 +685,8 @@ packages:
       kysely:
         optional: true
 
-  '@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz':
-    resolution: {integrity: sha512-xQQvlc60dRx6SUBaSXNKa8tYV3ssZd/U7TRyjRQOhjvlWKtJ8Q4bCR3bQ4eN/509fPBPNp3xI7rdaEqLMS3lIQ==, tarball: file:vendor/priemskiyyy-relay.tgz}
-    version: 0.0.0
+  '@priemskiyyy/relay@0.1.0':
+    resolution: {integrity: sha512-0QxJymZl2/iGUeFge0cfmNAUa+W4IA5Mhcy1fPFeb4phGdxCRQ+1sbFXNrftCaAl0HF0X3LsIfCMOxCarN7U5Q==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
 
   '@publint/pack@0.1.7':
@@ -2031,20 +2028,20 @@ snapshots:
 
   '@oxc-project/types@0.163.0': {}
 
-  '@priemskiyyy/dock@file:vendor/priemskiyyy-dock.tgz(@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz)':
+  '@priemskiyyy/dock@0.1.0(@priemskiyyy/relay@0.1.0)':
     dependencies:
-      '@priemskiyyy/relay': file:vendor/priemskiyyy-relay.tgz
+      '@priemskiyyy/relay': 0.1.0
 
   '@priemskiyyy/noon@0.1.0': {}
 
-  '@priemskiyyy/relay-postgres@file:vendor/priemskiyyy-relay-postgres.tgz(@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@types/pg@8.23.1)(bun-types@1.5.0)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)':
+  '@priemskiyyy/relay-postgres@0.1.0(@priemskiyyy/relay@0.1.0)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@types/pg@8.23.1)(bun-types@1.5.0)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)':
     dependencies:
-      '@priemskiyyy/relay': file:vendor/priemskiyyy-relay.tgz
+      '@priemskiyyy/relay': 0.1.0
     optionalDependencies:
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.6.4)(@types/pg@8.23.1)(bun-types@1.5.0)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0)
       kysely: 0.29.10
 
-  '@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz': {}
+  '@priemskiyyy/relay@0.1.0': {}
 
   '@publint/pack@0.1.7':
     dependencies:
