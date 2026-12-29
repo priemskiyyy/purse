@@ -6,7 +6,7 @@
 | `take({ for })`               | the purchase was paid back. `for` is the name that it was given for |
 | `refund({ for })`             | the work was paid, and was no good. `for` is the name of the work   |
 
-Each of them counts once under its name, and takes a `tx`. `until` is a `Date` or milliseconds, and [never seconds or a duration](plans.md).
+Each of them counts once under its name, and takes a `tx`. `until` is a `Date` or milliseconds, and [never seconds or a duration](plans.md). An end that is over already is taken too, as when a shop tells an old purchase late: the answer is `given`, and `left` says what there is without it.
 
 <!-- examples/guide/src/books.test.ts -->
 
