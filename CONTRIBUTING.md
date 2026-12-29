@@ -16,7 +16,6 @@ Use a Node version of `engines` in `package.json` and the pnpm version named the
 - `examples/cloudflare`: a chat on Cloudflare Workers. Its test runs in `workerd`, over what is built, so run `pnpm build` first.
 - `examples/playground`: four servers behind a page, with `pnpm playground`. Its test runs what is built, so run `pnpm build` first.
 - `docs/`, the READMEs and the skill for agents: every sample stands word for word in a file of `examples` that a test runs.
-- `vendor/`: Relay and Dock, packed from their main branch, because they are not on npm. `node scripts/refresh-siblings.mjs <checkout>` packs them again.
 - `*.contracts.ts`: mistakes that must not compile. They never run.
 
 ## Checks

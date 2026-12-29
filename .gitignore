@@ -8,4 +8,3 @@ dist/
 *.tgz
 .artifacts/
 .tear-failures/
-!vendor/*.tgz
