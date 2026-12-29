@@ -67,6 +67,6 @@ export const allowCredits = async (owner: Owner<"user">) =>
 
 `used` is 0, because Purse counts what was used and Perk only has to say how much there is. Then `units: { credits: { allow: allowCredits } }`.
 
-perk-server is a preview, and not on npm yet.
+perk-server is a preview.
 
 Next: [purchases](purchases.md).
