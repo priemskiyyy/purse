@@ -1,9 +1,6 @@
-import type { Duration } from "@priemskiyyy/purse";
+import { is } from "@priemskiyyy/noon";
 import type { Command } from "src/types/internal/Command";
 import { CommandError } from "src/utils/internal/CommandError";
-
-const isDuration = (text: string): text is Duration =>
-  /^\d+(?:\.\d+)?(?:ms|[smhd])$/.test(text);
 
 export const tidy: Command = {
   usage: "tidy 90d",
@@ -12,7 +9,7 @@ export const tidy: Command = {
   words: 1,
   flags: [],
   run: async ({ purse, words: [older = ""] }) => {
-    if (!isDuration(older)) {
+    if (!is.duration(older)) {
       throw new CommandError(`"${older}" is no age. Write 90d.`);
     }
 

@@ -55,6 +55,7 @@
     "@priemskiyyy/purse": "workspace:^"
   },
   "devDependencies": {
+    "@priemskiyyy/noon": "0.1.0",
     "@priemskiyyy/purse": "workspace:*",
     "@priemskiyyy/purse-postgres": "workspace:*",
     "postgres": "4.3.0"

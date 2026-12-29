@@ -365,6 +365,9 @@ importers:
 
   packages/cli:
     devDependencies:
+      '@priemskiyyy/noon':
+        specifier: 0.1.0
+        version: 0.1.0
       '@priemskiyyy/purse':
         specifier: workspace:*
         version: link:../core
@@ -663,6 +666,9 @@ packages:
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@priemskiyyy/relay': ^0.0.0
+
+  '@priemskiyyy/noon@0.1.0':
+    resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
 
   '@priemskiyyy/relay-postgres@file:vendor/priemskiyyy-relay-postgres.tgz':
     resolution: {integrity: sha512-gLWTyZINWw6lbMqZ7i2iGd66lA7M+zlBx3O2CcDzeUjMT6L0D0vlWjxS0n6j2YgB3CKxv+HVGzO16PFyOGRHbg==, tarball: file:vendor/priemskiyyy-relay-postgres.tgz}
@@ -2028,6 +2034,8 @@ snapshots:
   '@priemskiyyy/dock@file:vendor/priemskiyyy-dock.tgz(@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz)':
     dependencies:
       '@priemskiyyy/relay': file:vendor/priemskiyyy-relay.tgz
+
+  '@priemskiyyy/noon@0.1.0': {}
 
   '@priemskiyyy/relay-postgres@file:vendor/priemskiyyy-relay-postgres.tgz(@priemskiyyy/relay@file:vendor/priemskiyyy-relay.tgz)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@types/pg@8.23.1)(bun-types@1.5.0)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)':
     dependencies:
