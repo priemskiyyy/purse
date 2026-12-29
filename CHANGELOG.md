@@ -2,7 +2,7 @@
 
 ## @priemskiyyy/purse - Unreleased
 
-- `until` of `give`, and `until` and `since` of a plan, take milliseconds as well as a `Date`, such as `until: Date.now() + 3_600_000`. A number of ten digits is refused with `INVALID_INPUT`, because it is seconds, as Stripe gives them, and a purchase would be over at once. Multiply it by 1000. Every other old date is taken, and a `Date` always was.
+- `until` of `give`, and `until` and `since` of a plan, take milliseconds as well as a `Date`, such as `until: Date.now() + 3_600_000`. A number below 1,000,000,000,000, which is September 9, 2001, is refused, because it is seconds, as Stripe gives them, or a duration, and what somebody bought would be over at once. `give` and a plan that is a function say `INVALID_INPUT`, and a plan that is written into the options says `INVALID_CONFIGURATION` when the app starts. A `Date` may be as old as before.
 
 ## @priemskiyyy/purse-hono - Unreleased
 

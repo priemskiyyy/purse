@@ -278,16 +278,22 @@ export const BUGS = [
     plant: "",
   },
   {
-    name: "a purchase ends in 1970, because the shop counts in seconds",
+    name: "a year is taken for a date in 1971, and what was bought is over",
     file: inner("toTime"),
-    find: "moment < 10_000_000_000",
-    plant: "moment < 1_000_000_000",
+    find: "EARLIEST = 1_000_000_000_000",
+    plant: "EARLIEST = 10_000_000_000",
   },
   {
-    name: "an old date that somebody imports is taken for seconds",
+    name: "a number just below the first day that is taken gets through",
     file: inner("toTime"),
-    find: "moment >= 1_000_000_000",
-    plant: "moment >= 0",
+    find: "time < EARLIEST",
+    plant: "time < EARLIEST - 1",
+  },
+  {
+    name: "an old date that somebody imports is refused like a number",
+    file: inner("toTime"),
+    find: 'typeof moment === "number" && time',
+    plant: "time",
   },
   {
     name: "an end has a part of a millisecond, which no database takes",

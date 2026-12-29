@@ -1,9 +1,11 @@
 import { acceptAnyTransaction } from "src/testing/acceptAnyTransaction";
 import { createTestPurse } from "src/testing/createTestPurse";
+import type { Allowance } from "src/types/Allowance";
 import type { Cap } from "src/types/Cap";
 import type { Every } from "src/types/Every";
 import type { Name } from "src/types/Name";
 import { memory } from "src/utils/memory";
+import { monthly } from "src/utils/monthly";
 import { Purse } from "src/utils/Purse";
 import { PurseError } from "src/utils/PurseError";
 import { describe, expect, it } from "vitest";
@@ -151,6 +153,43 @@ describe("a plan that comes out of a database", () => {
 
     expect(await readCode(() => credits.left())).toBe("INVALID_INPUT");
   });
+
+  const wrong: { what: string; allow: Allowance }[] = [
+    { what: "an end in seconds", allow: { units: 20, until: 1_799_582_400 } },
+    { what: "a duration as its end", allow: { units: 20, until: 3_600_000 } },
+    {
+      what: "a beginning in seconds",
+      allow: monthly(20, { since: 1_799_582_400 }),
+    },
+    {
+      what: "a duration as its beginning",
+      allow: monthly(20, { since: 3_600_000 }),
+    },
+  ];
+
+  it.each(wrong)("is refused when it has $what", async ({ allow }) => {
+    const { credits } = createTestPurse({
+      options: { owners: ["user"], units: { credits: { allow: () => allow } } },
+    }).customer("ada");
+
+    expect(await readCode(() => credits.left())).toBe("INVALID_INPUT");
+  });
+
+  it.each(wrong)(
+    "is refused when the app starts, if $what is written into the options",
+    async ({ allow }) => {
+      const code = await readCode(
+        async () =>
+          new Purse({
+            owners: ["user"],
+            units: { credits: { allow } },
+            store: memory(),
+          }),
+      );
+
+      expect(code).toBe("INVALID_CONFIGURATION");
+    },
+  );
 });
 
 describe("a unit without a name", () => {
