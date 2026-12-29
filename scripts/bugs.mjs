@@ -278,6 +278,24 @@ export const BUGS = [
     plant: "",
   },
   {
+    name: "a purchase ends in 1970, because the shop counts in seconds",
+    file: inner("toTime"),
+    find: "moment < 10_000_000_000",
+    plant: "moment < 1_000_000_000",
+  },
+  {
+    name: "an old date that somebody imports is taken for seconds",
+    file: inner("toTime"),
+    find: "moment >= 1_000_000_000",
+    plant: "moment >= 0",
+  },
+  {
+    name: "an end has a part of a millisecond, which no database takes",
+    file: inner("toTime"),
+    find: "Math.floor(moment)",
+    plant: "moment",
+  },
+  {
     name: "a hold of half a unit is taken",
     file: inner("createReserve"),
     find: 'checkUnits(most, "What is held");',

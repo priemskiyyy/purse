@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/purse - Unreleased
+
+- `until` of `give`, and `until` and `since` of a plan, take milliseconds as well as a `Date`, such as `until: Date.now() + 3_600_000`. A number of ten digits is refused with `INVALID_INPUT`, because it is seconds, as Stripe gives them, and a purchase would be over at once. Multiply it by 1000. Every other old date is taken, and a `Date` always was.
+
 ## @priemskiyyy/purse 0.1.0 - 2026-12-28
 
 - `Purse`: `spend` holds units, runs the work and charges what it used. `stream` does the same for an answer piece by piece, and `hold` with `charge` and `release` for work that ends in another process. A name such as `draft:42` makes each of them happen once.

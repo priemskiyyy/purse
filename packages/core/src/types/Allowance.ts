@@ -10,5 +10,5 @@ import type { Units } from "src/types/Units";
  * ```
  */
 export type Allowance =
-  | { units: Units; every: Every; since?: Date; until?: never }
-  | { units: Units; until: Date; every?: never; since?: never };
+  | { units: Units; every: Every; since?: Date | number; until?: never }
+  | { units: Units; until: Date | number; every?: never; since?: never };

@@ -60,7 +60,7 @@ export type Balance<Tx = never> = {
   /** A purchase or a present, once under its name. `until: null` never ends. */
   give: (
     units: number,
-    options: { for: Name; until: Date | null; tx?: Tx },
+    options: { for: Name; until: Date | number | null; tx?: Tx },
   ) => Promise<Given>;
   /** A purchase was paid back. */
   take: (options: { for: Name; tx?: Tx }) => Promise<Taken>;

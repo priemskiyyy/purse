@@ -19,6 +19,8 @@
 
 Days, weeks and months are those of UTC. A time zone of the customer could be moved to get a second day.
 
+`since` and `until` are a `Date`, or milliseconds as `Date.now()` gives them. Stripe counts in seconds, so write `until: seconds * 1_000`. A number of ten digits is refused, because it is the seconds of a day from 2001 to 2286. If you do mean its milliseconds, a day between January 12 and April 26, 1970, write a `Date`.
+
 ## Another plan
 
 The function is asked again each time, so a better plan works at once. What was left of the old one stays until its end, when something was spent since it began.
