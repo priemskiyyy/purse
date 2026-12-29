@@ -67,7 +67,7 @@ test("three exports a day, and a double click is one of them", async () => {
   await ask("/exports/3");
   expect(await ask("/exports/4")).toEqual([
     402,
-    { code: "NOT_ENOUGH", unit: "exports", left: 0, missing: 1 },
+    { status: "short", unit: "exports", left: 0, missing: 1 },
   ]);
   expect(await ask("/purse", { method: "GET" })).toMatchObject([
     200,
@@ -84,7 +84,7 @@ test("a film is held at once, and paid when it is there", async () => {
   expect(await credits.state()).toMatchObject({ left: 10, held: 40 });
   expect(await ask("/films/f2", film)).toEqual([
     402,
-    { code: "NOT_ENOUGH", unit: "credits", left: 10, missing: 30 },
+    { status: "short", unit: "credits", left: 10, missing: 30 },
   ]);
   // One job for the first, and none for the one that nobody could pay.
   expect(await sql`select id from jobs`).toHaveLength(1);
@@ -96,7 +96,7 @@ test("a film is held at once, and paid when it is there", async () => {
   expect(await credits.state()).toMatchObject({ left: 38, held: 0 });
   expect(await ask("/films/f1", film)).toEqual([
     409,
-    { code: "ALREADY_DONE", unit: "credits", used: 12 },
+    { status: "already", unit: "credits", used: 12 },
   ]);
 });
 

@@ -721,8 +721,14 @@ export const BUGS = [
   {
     name: "a refusal has the status of another one",
     file: "packages/hono/src/utils/internal/refuse.ts",
-    find: "context.json(refusal, STATUS[refusal.code])",
-    plant: "context.json(refusal, STATUS.NOT_ENOUGH)",
+    find: "context.json(refusal, STATUS[refusal.status])",
+    plant: "context.json(refusal, STATUS.short)",
+  },
+  {
+    name: "a moment goes over the wire as a text",
+    file: "packages/hono/src/utils/internal/write.ts",
+    find: "return value.getTime();",
+    plant: "return value.toISOString();",
   },
   {
     name: "the command does not say where the tables are",

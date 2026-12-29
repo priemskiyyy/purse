@@ -1,4 +1,4 @@
-/** The same after it went through JSON, which writes a date as a text. */
+/** The same as it goes over the wire, where a moment is its milliseconds. */
 export type Written<Value> = Value extends Date
-  ? string
+  ? number
   : { [Key in keyof Value]: Written<Value[Key]> };

@@ -7,7 +7,7 @@ import { runModel } from "src/runModel";
 type Painted =
   | { status: 200; body: { url: string } }
   | { status: 402; body: { missing: number } }
-  | { status: 409; body: { code: "ALREADY_RUNNING" | "ALREADY_DONE" } };
+  | { status: 409; body: { status: "running" | "already" } };
 
 const answer = (painted: Painted) => Effect.succeed(painted);
 
@@ -31,9 +31,8 @@ export const paint = (user: string, id: string) => {
     Effect.catchTags({
       NotEnough: ({ missing }) => answer({ status: 402, body: { missing } }),
       AlreadyRunning: () =>
-        answer({ status: 409, body: { code: "ALREADY_RUNNING" } }),
-      AlreadyDone: () =>
-        answer({ status: 409, body: { code: "ALREADY_DONE" } }),
+        answer({ status: 409, body: { status: "running" } }),
+      AlreadyDone: () => answer({ status: 409, body: { status: "already" } }),
     }),
   );
 };
