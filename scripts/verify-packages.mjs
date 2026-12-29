@@ -126,7 +126,18 @@ try {
     // What an agent reads belongs to the version that is installed.
     const guides = manifest.files.includes("agent") ? ["agent/SKILL.md"] : [];
 
-    for (const required of ["README.md", "LICENSE", ...guides, ...entries]) {
+    // Noon is built in, and its license has to go along with every copy.
+    const licenses = manifest.devDependencies?.["@priemskiyyy/noon"]
+      ? ["dist/noon/LICENSE"]
+      : [];
+
+    for (const required of [
+      "README.md",
+      "LICENSE",
+      ...licenses,
+      ...guides,
+      ...entries,
+    ]) {
       assert(files.includes(required), `${manifest.name} ships no ${required}`);
     }
 
