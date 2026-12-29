@@ -11,6 +11,8 @@ import { expect, test } from "vitest";
 const HANDS = 6;
 const PIECES = 40;
 const START = 10_000;
+// On a slow machine a request takes longer than the next one of these takes to come, and then nobody would ever be done.
+const MOST_KILLS = 300;
 
 type Opened = { store: Store; close: () => Promise<unknown> };
 
@@ -22,7 +24,7 @@ const startKiller = async (url: string) => {
   await client.connect();
 
   const kill = async () => {
-    while (!state.isOver) {
+    while (!state.isOver && state.kills < MOST_KILLS) {
       const { rowCount } = await client.query(
         `select pg_terminate_backend(pid) from pg_stat_activity
         where datname = current_database() and pid <> pg_backend_pid() and state <> 'idle'
