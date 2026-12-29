@@ -31,12 +31,12 @@ const paid = new Hono<Env>().route("/purse", routes).post(
 
 It holds, lets the route run, and charges. An answer from 400 on and a route that throws cost nothing, and may be tried again.
 
-| Answer | When                                                                                |
-| ------ | ----------------------------------------------------------------------------------- |
-| 402    | `NOT_ENOUGH` with `left` and `missing`, or `CAP_REACHED` with `left`                |
-| 409    | `ALREADY_RUNNING` with `until`: a double click. `ALREADY_DONE` with `used`: a retry |
+| Answer | When                                                                   |
+| ------ | ---------------------------------------------------------------------- |
+| 402    | `short` with `left` and `missing`, or `over` with `left`               |
+| 409    | `running` with `until`: a double click. `already` with `used`: a retry |
 
-`Refusal` is the type of all four, and the client of Hono knows which one comes with which status. Without a `cap` there is no `CAP_REACHED` in it.
+The body is the answer that `credits.spend` would give in your own code, with the `unit` beside it: `{ "status": "short", "unit": "credits", "left": 3, "missing": 2 }`. `Refusal` is the type of all four, and the client of Hono knows which one comes with 402 and which with 409. Without a `cap` there is no `over` in it.
 
 - `cost` is a number, or a function that asks. It has to be known before the route runs. For work that knows its price afterwards, use `credits.spend({ most })` in the route.
 - `for` is the name of the request. Take it from something that stays the same when the page asks again. `export:undefined` would be one request for everybody, so it is a 400, as every other name that Purse refuses. That one is thrown as an `HTTPException` of Hono. If your app has an `onError`, let it answer with `error.getResponse()` for those, or it makes a 500 of it.
@@ -67,7 +67,7 @@ return context.json({ id }, 202);
 | `GET /credits/log`  | a list of what happened, the newest first. Read on with `?before=<id>`                                  |
 | `GET /credits/used` | a list of what was used by day and by kind, for a chart. `?last=7d` for other than the last thirty days |
 
-All of them are about whoever asks. A unit that does not exist is a 404, a question that means nothing is a 400, and both say `RouteError`.
+All of them are about whoever asks. Every moment is written in milliseconds, here and in `until` of a refusal, so `new Date(until)` is the `Date` that your own code would get. A unit that does not exist is a 404, a question that means nothing is a 400, and both say `RouteError`. That one has a `code` and no `status`, as a `PurseError`: whoever built the screen made a mistake, and nobody was refused.
 
 Protect `routes` with your session, as everything else. `owner` has to take the user from there, and never from what was sent.
 

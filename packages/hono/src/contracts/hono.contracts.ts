@@ -5,6 +5,8 @@ import { hc } from "hono/client";
 import type { InferResponseType } from "hono/client";
 import type { ExtractSchema } from "hono/types";
 import type { HonoRoutes } from "src/types/HonoRoutes";
+import type { NoWork } from "src/types/internal/NoWork";
+import type { Written } from "src/types/internal/Written";
 import type { Refusal } from "src/types/Refusal";
 import { hono } from "src/utils/hono";
 import { createRoutes } from "src/utils/internal/createRoutes";
@@ -17,6 +19,13 @@ const purse = new Purse({
   units: { credits: { allow: monthly(20) }, exports: {} },
   store: memory(),
 });
+
+/** A refusal is the answer of the core and its unit, and nobody learns two names for one reason. */
+export const verifyRefusal = () => {
+  expectTypeOf<Refusal>().branded.toEqualTypeOf<
+    Written<NoWork & { unit: string }>
+  >();
+};
 
 /** The routes are what the type says that they are. */
 export const verifyRoutes = (
@@ -95,11 +104,11 @@ export const verifyHono = () => {
   type Own = (typeof images)["$post"];
 
   expectTypeOf<
-    InferResponseType<Own, 402>["code"]
-  >().toEqualTypeOf<"NOT_ENOUGH">();
+    InferResponseType<Own, 402>["status"]
+  >().toEqualTypeOf<"short">();
 
-  expectTypeOf<InferResponseType<Own, 409>["code"]>().toEqualTypeOf<
-    "ALREADY_RUNNING" | "ALREADY_DONE"
+  expectTypeOf<InferResponseType<Own, 409>["status"]>().toEqualTypeOf<
+    "running" | "already"
   >();
 
   const client = hc<typeof app>("http://localhost");
@@ -109,16 +118,16 @@ export const verifyHono = () => {
 
   // Nobody can reach a cap that is not there.
   expectTypeOf<
-    InferResponseType<Exports, 402>["code"]
-  >().toEqualTypeOf<"NOT_ENOUGH">();
+    InferResponseType<Exports, 402>["status"]
+  >().toEqualTypeOf<"short">();
 
-  expectTypeOf<InferResponseType<Exports, 409>["code"]>().toEqualTypeOf<
-    "ALREADY_RUNNING" | "ALREADY_DONE"
+  expectTypeOf<InferResponseType<Exports, 409>["status"]>().toEqualTypeOf<
+    "running" | "already"
   >();
 
   // A member of a team may reach the cap.
-  expectTypeOf<InferResponseType<Drafts, 402>["code"]>().toEqualTypeOf<
-    Exclude<Refusal["code"], `ALREADY_${string}`>
+  expectTypeOf<InferResponseType<Drafts, 402>["status"]>().toEqualTypeOf<
+    "short" | "over"
   >();
 
   type States = InferResponseType<typeof client.purse.$get>;
@@ -127,6 +136,9 @@ export const verifyHono = () => {
   expectTypeOf<States["exports"]["left"]>().toEqualTypeOf<
     number | "unlimited"
   >();
+  expectTypeOf<
+    States["exports"]["holds"][number]["until"]
+  >().toEqualTypeOf<number>();
 
   // @ts-expect-error there is no such unit
   spend("films", { cost: 1, for: () => "film:1" });

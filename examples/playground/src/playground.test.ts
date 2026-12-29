@@ -100,7 +100,7 @@ test("a story costs what it used, is there to be read again, and is paid back on
   ];
 
   expect([first.status, second.status]).toEqual([200, 409]);
-  expect(await second.json()).toMatchObject({ code: "ALREADY_DONE", used: 7 });
+  expect(await second.json()).toMatchObject({ status: "already", used: 7 });
   expect(await (await ask("writer", "GET", "/stories/1")).json()).toEqual({
     text: "Once upon a time, writer had a purse.",
   });
@@ -144,7 +144,7 @@ test("a painting of Effect says what was missing, running or done", async () => 
 
   expect(await countStatus(twice)).toEqual({ 200: 1, 409: 1 });
   expect(await (await post("effie", "/paintings/1")).json()).toEqual({
-    code: "ALREADY_DONE",
+    status: "already",
   });
   await post("effie", "/paintings/2");
   await post("effie", "/paintings/3");
@@ -299,7 +299,7 @@ const insist = async (user: string, path: string): Promise<number> => {
     () => ({ status: 0, said: "" }),
   );
 
-  if (answer.status === 200 || answer.said.includes("ALREADY_DONE")) {
+  if (answer.status === 200 || answer.said.includes('"already"')) {
     return 1;
   }
 
